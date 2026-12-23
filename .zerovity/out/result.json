@@ -1,35 +1,39 @@
 {
-  "status": "needs_input",
-  "summary": "The request is now confirmed to be landing-route-only. The repository has no separate landing component and `/` redirects to `/tutorials`, so the remaining route mapping is needed before implementation.",
-  "questions": [
-    {
-      "id": "landing-route-mapping",
-      "text": "Which route should be treated as the landing route: `/` with the existing redirect removed, `/tutorials` as the current default destination, or another route?",
-      "options": [
-        "Use `/` and remove the redirect",
-        "Use `/tutorials` as the landing route",
-        "Use another route"
-      ],
-      "why": "This determines whether routing must change and which component/template should own the welcome message.",
-      "kind": "decision"
-    }
-  ],
+  "status": "done",
+  "summary": "The landing route is confirmed as `/tutorials`. The change is UI-only in the tutorials-list component, with no login or routing behavior to modify.",
+  "questions": [],
   "artifacts": [
     {
       "path": ".zerovity/out/triage.md",
       "type": "triage"
     }
   ],
-  "recommendation": "revise",
+  "recommendation": "accept",
   "triage": {
     "complexity": "S",
     "risk": "low",
-    "skipSpec": false
+    "skipSpec": true
   },
   "pathsTouched": [
-    "angular-17-client/src/app/app-routing.module.ts",
-    "angular-17-client/src/app/app.component.html",
-    "angular-17-client/src/app/app.component.css",
-    "angular-17-client/src/app/app.component.spec.ts"
+    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.html",
+    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.css",
+    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.spec.ts"
+  ],
+  "testCoverage": {
+    "run": [],
+    "skipped": [
+      {
+        "test": "Angular build and tests",
+        "reason": "INTENT investigation phase does not modify or run production validation."
+      }
+    ]
+  },
+  "repos": [
+    {
+      "repo": "vik10/angular-17-spring-boot-demo",
+      "changed": false,
+      "validation": "skipped",
+      "note": "Only INTENT artifacts were added."
+    }
   ]
 }
