@@ -1,0 +1,33 @@
+{
+  "status": "needs_input",
+  "summary": "The Angular root layout contains a shared navbar and outlet, and the default route redirects to the tutorials list. The welcome text is not present, and no login functionality was found in the searched app code; implementation scope depends on whether the message is landing-page-only or global.",
+  "questions": [
+    {
+      "id": "welcome-message-scope",
+      "text": "Should the welcome message appear only on the landing route (currently `/` redirects to `/tutorials`), or on every page beneath the shared navbar?",
+      "options": [
+        "Only the landing route",
+        "Every routed page"
+      ],
+      "why": "This determines whether the message belongs in the shared root layout or a landing-page-only view and which UI test should cover it.",
+      "kind": "decision"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".zerovity/out/triage.md",
+      "type": "triage"
+    }
+  ],
+  "recommendation": "revise",
+  "triage": {
+    "complexity": "S",
+    "risk": "low",
+    "skipSpec": false
+  },
+  "pathsTouched": [
+    "angular-17-client/src/app/app.component.html",
+    "angular-17-client/src/app/app.component.css",
+    "angular-17-client/src/app/app.component.spec.ts"
+  ]
+}
