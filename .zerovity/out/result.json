@@ -1,14 +1,7 @@
 {
-  "status": "needs_input",
-  "summary": "I read the work-item context and checked the repository for the approved spec. The specified file, docs/specs/ZF-8.md, is absent, so I have not implemented or validated behavior.",
-  "questions": [
-    {
-      "id": "zf-8-approved-spec",
-      "text": "Can you restore or provide the approved specification file docs/specs/ZF-8.md?",
-      "kind": "context_request",
-      "why": "The BUILD instructions make the approved spec the source of truth, but the file is not present in the repository; implementation and criterion-specific tests are blocked until it is available."
-    }
-  ],
+  "status": "blocked",
+  "summary": "The approved spec at docs/specs/ZF-8.md is absent from the worktree and repository history. The context records that it cannot be provided, so I have not made application changes or run implementation checks.",
+  "questions": [],
   "artifacts": [
     {
       "path": ".zerovity/out/evidence.md",
@@ -19,30 +12,39 @@
       "type": "validation_log"
     }
   ],
+  "evidence": [
+    {
+      "type": "repository_check",
+      "command": "git log --all --oneline -- docs/specs/ZF-8.md && git ls-tree -r HEAD --name-only",
+      "exitCode": 0,
+      "logPath": ".zerovity/out/validation.log",
+      "note": "No spec file or matching history entry exists."
+    }
+  ],
   "repos": [
     {
       "repo": "vik10/angular-17-spring-boot-demo",
       "changed": true,
       "validation": "skipped",
       "logPath": ".zerovity/out/validation.log",
-      "note": "Only BUILD handoff artifacts were changed; application source and checks are blocked pending the approved spec."
+      "note": "Only blocked-status/evidence artifacts changed; application implementation and checks remain blocked."
     }
   ],
   "testCoverage": {
     "run": [],
     "skipped": [
       {
-        "test": "Approved-spec acceptance criteria and repository checks",
-        "reason": "docs/specs/ZF-8.md is absent; no implementation was made."
+        "test": "ZF-8 acceptance criteria and repository validation",
+        "reason": "The approved spec is absent and the context answer confirms it cannot be supplied."
       }
     ]
   },
-  "recommendation": "revise",
+  "recommendation": "escalate",
   "findings": [
     {
       "severity": "medium",
       "file": "docs/specs/ZF-8.md",
-      "text": "The approved spec referenced by the BUILD instructions is missing from the repository."
+      "text": "The approved spec is absent from the working tree and all repository history; the context answer says it cannot be provided. BUILD cannot verify implementation against the required source of truth."
     }
   ],
   "pathsTouched": [
