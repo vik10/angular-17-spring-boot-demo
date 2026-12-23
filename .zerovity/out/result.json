@@ -1,6 +1,6 @@
 {
   "status": "blocked",
-  "summary": "The approved spec at docs/specs/ZF-8.md is absent from the worktree and repository history. The context records that it cannot be provided, so I have not made application changes or run implementation checks.",
+  "summary": "The approved spec remains absent from the worktree and repository history, and the recorded answer says it cannot be provided. I preserved the prior evidence and have not changed application code or run tests/builds because implementation against the required source of truth is blocked.",
   "questions": [],
   "artifacts": [
     {
@@ -15,10 +15,10 @@
   "evidence": [
     {
       "type": "repository_check",
-      "command": "git log --all --oneline -- docs/specs/ZF-8.md && git ls-tree -r HEAD --name-only",
+      "command": "git status --short --branch && if test -f docs/specs/ZF-8.md; then echo 'SPEC_PRESENT'; else echo 'SPEC_ABSENT'; fi && git log -1 --oneline && git log --all --oneline -- docs/specs/ZF-8.md",
       "exitCode": 0,
       "logPath": ".zerovity/out/validation.log",
-      "note": "No spec file or matching history entry exists."
+      "note": "Worktree has no application changes; approved spec remains absent."
     }
   ],
   "repos": [
@@ -27,15 +27,15 @@
       "changed": true,
       "validation": "skipped",
       "logPath": ".zerovity/out/validation.log",
-      "note": "Only blocked-status/evidence artifacts changed; application implementation and checks remain blocked."
+      "note": "Only BUILD status/evidence artifacts are present; implementation and checks remain blocked."
     }
   ],
   "testCoverage": {
     "run": [],
     "skipped": [
       {
-        "test": "ZF-8 acceptance criteria and repository validation",
-        "reason": "The approved spec is absent and the context answer confirms it cannot be supplied."
+        "test": "ZF-8 acceptance criteria, tests, and build",
+        "reason": "The approved spec is absent and the context answer says it cannot be supplied."
       }
     ]
   },
@@ -44,7 +44,7 @@
     {
       "severity": "medium",
       "file": "docs/specs/ZF-8.md",
-      "text": "The approved spec is absent from the working tree and all repository history; the context answer says it cannot be provided. BUILD cannot verify implementation against the required source of truth."
+      "text": "The approved spec is still missing, including from repository history. The context answer says it cannot be provided, leaving no approved source of truth for BUILD."
     }
   ],
   "pathsTouched": [
