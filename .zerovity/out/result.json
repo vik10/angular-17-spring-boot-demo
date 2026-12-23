@@ -1,45 +1,35 @@
 {
-  "status": "done",
-  "summary": "Added the welcome heading to the /tutorials landing page below the shared header, with responsive sizing and wrapping, and added a focused component test. The production build and focused test pass; the full suite has five failures in untouched tests, and the approved spec file remains absent.",
-  "questions": [],
+  "status": "blocked",
+  "summary": "Escalated ZF-8 verification: the approved spec is absent, the build passes, and the unit suite has 5 failures.",
+  "questions": [
+    {
+      "id": "restore-approved-spec",
+      "text": "Please restore or provide the approved spec at docs/specs/ZF-8.md; it is named by the work item but absent from the repository.",
+      "kind": "context_request"
+    }
+  ],
   "artifacts": [
     {
-      "path": ".zerovity/out/evidence.md",
-      "type": "evidence"
+      "path": ".zerovity/out/review.md",
+      "type": "markdown"
     },
     {
-      "path": ".zerovity/out/validation.log",
-      "type": "validation_log"
+      "path": ".zerovity/out/test-gaps.md",
+      "type": "markdown"
     }
   ],
   "evidence": [
     {
-      "type": "test_run",
-      "command": "cd angular-17-client && npm test -- --watch=false --include=src/app/components/tutorials-list/tutorials-list.component.spec.ts",
-      "exitCode": 0,
-      "logPath": ".zerovity/out/validation.log",
-      "note": "2 focused tests passed, including the welcome-message rendering test."
+      "type": "test",
+      "command": "cd angular-17-client && npm test -- --watch=false --browsers=ChromeHeadless",
+      "exitCode": 1,
+      "note": "9 executed: 4 passed, 5 failed."
     },
     {
       "type": "build",
       "command": "cd angular-17-client && npm run build",
       "exitCode": 0,
-      "logPath": ".zerovity/out/validation.log",
-      "note": "Angular production bundle generated successfully."
-    },
-    {
-      "type": "test_run",
-      "command": "cd angular-17-client && npm test -- --watch=false",
-      "exitCode": 1,
-      "logPath": ".zerovity/out/validation.log",
-      "note": "4 of 9 passed; five failures are from untouched AppComponent, TutorialService, AddTutorialComponent, and TutorialDetailsComponent tests."
-    },
-    {
-      "type": "test_run",
-      "command": "cd angular-17-client && pnpm test --watch=false",
-      "exitCode": 127,
-      "logPath": ".zerovity/out/validation.log",
-      "note": "pnpm is unavailable; the equivalent npm test script was run."
+      "note": "Production build completed successfully with bundle-budget and Bootstrap selector warnings."
     }
   ],
   "repos": [
@@ -47,46 +37,67 @@
       "repo": "vik10/angular-17-spring-boot-demo",
       "changed": true,
       "validation": "fail",
-      "logPath": ".zerovity/out/validation.log",
-      "note": "Production build and focused landing-page tests pass. Full test suite reports five failures in untouched tests."
+      "note": "Build passes; unit suite fails."
     }
   ],
   "testCoverage": {
     "run": [
-      "cd angular-17-client && npm test -- --watch=false --include=src/app/components/tutorials-list/tutorials-list.component.spec.ts",
-      "cd angular-17-client && npm test -- --watch=false"
+      "cd angular-17-client && npm test -- --watch=false --browsers=ChromeHeadless",
+      "cd angular-17-client && npm run build"
     ],
     "skipped": [
       {
-        "test": "pnpm test",
-        "reason": "pnpm is not installed; equivalent package script was run with npm."
+        "test": "Desktop/mobile browser viewport assertions",
+        "reason": "No existing test or browser layout helper exercises the responsive requirement."
       }
     ]
   },
-  "recommendation": "revise",
+  "recommendation": "escalate",
   "findings": [
     {
-      "severity": "medium",
+      "severity": "high",
       "file": "docs/specs/ZF-8.md",
-      "text": "The approved spec referenced in the work-item instructions is absent. Implementation followed the explicit request and the recorded decision that /tutorials is the landing route."
+      "text": "The approved source-of-truth spec is absent; restore or provide it before final acceptance."
     },
     {
-      "severity": "low",
+      "severity": "high",
+      "file": "angular-17-client/src/app/components/tutorial-details/tutorial-details.component.spec.ts",
+      "line": 11,
+      "text": "Provide an HttpClient test provider or mock TutorialService so the component test can execute."
+    },
+    {
+      "severity": "high",
+      "file": "angular-17-client/src/app/services/tutorial.service.spec.ts",
+      "line": 9,
+      "text": "Configure HttpClient testing or a mocked HttpClient before injecting TutorialService."
+    },
+    {
+      "severity": "high",
+      "file": "angular-17-client/src/app/components/add-tutorial/add-tutorial.component.spec.ts",
+      "line": 11,
+      "text": "Provide a valid TutorialService or HttpClient test dependency so the component test can execute."
+    },
+    {
+      "severity": "high",
       "file": "angular-17-client/src/app/app.component.spec.ts",
-      "text": "The full test suite has five failures in files untouched by this change: two stale AppComponent expectations and three missing HttpClient provider errors in service/component tests."
+      "line": 26,
+      "text": "Update stale AppComponent title and template assertions to match the actual application."
+    },
+    {
+      "severity": "medium",
+      "file": "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.spec.ts",
+      "line": 33,
+      "text": "Add exact-text, placement, and desktop/mobile viewport assertions for the landing-page message."
     }
-  ],
-  "pathsTouched": [
-    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.html",
-    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.css",
-    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.spec.ts",
-    ".zerovity/out/result.json",
-    ".zerovity/out/evidence.md",
-    ".zerovity/out/validation.log"
   ],
   "triage": {
     "complexity": "S",
-    "risk": "low",
-    "skipSpec": false
-  }
+    "risk": "medium",
+    "skipSpec": true
+  },
+  "pathsTouched": [
+    ".zerovity/out/review.md",
+    ".zerovity/out/test-gaps.md",
+    ".zerovity/out/result.json"
+  ]
 }
