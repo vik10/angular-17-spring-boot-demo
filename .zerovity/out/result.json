@@ -1,39 +1,53 @@
 {
-  "status": "done",
-  "summary": "The landing route is confirmed as `/tutorials`. The change is UI-only in the tutorials-list component, with no login or routing behavior to modify.",
-  "questions": [],
-  "artifacts": [
+  "status": "needs_input",
+  "summary": "I read the work-item context and checked the repository for the approved spec. The specified file, docs/specs/ZF-8.md, is absent, so I have not implemented or validated behavior.",
+  "questions": [
     {
-      "path": ".zerovity/out/triage.md",
-      "type": "triage"
+      "id": "zf-8-approved-spec",
+      "text": "Can you restore or provide the approved specification file docs/specs/ZF-8.md?",
+      "kind": "context_request",
+      "why": "The BUILD instructions make the approved spec the source of truth, but the file is not present in the repository; implementation and criterion-specific tests are blocked until it is available."
     }
   ],
-  "recommendation": "accept",
-  "triage": {
-    "complexity": "S",
-    "risk": "low",
-    "skipSpec": true
-  },
-  "pathsTouched": [
-    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.html",
-    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.css",
-    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.spec.ts"
+  "artifacts": [
+    {
+      "path": ".zerovity/out/evidence.md",
+      "type": "evidence"
+    },
+    {
+      "path": ".zerovity/out/validation.log",
+      "type": "validation_log"
+    }
+  ],
+  "repos": [
+    {
+      "repo": "vik10/angular-17-spring-boot-demo",
+      "changed": true,
+      "validation": "skipped",
+      "logPath": ".zerovity/out/validation.log",
+      "note": "Only BUILD handoff artifacts were changed; application source and checks are blocked pending the approved spec."
+    }
   ],
   "testCoverage": {
     "run": [],
     "skipped": [
       {
-        "test": "Angular build and tests",
-        "reason": "INTENT investigation phase does not modify or run production validation."
+        "test": "Approved-spec acceptance criteria and repository checks",
+        "reason": "docs/specs/ZF-8.md is absent; no implementation was made."
       }
     ]
   },
-  "repos": [
+  "recommendation": "revise",
+  "findings": [
     {
-      "repo": "vik10/angular-17-spring-boot-demo",
-      "changed": false,
-      "validation": "skipped",
-      "note": "Only INTENT artifacts were added."
+      "severity": "medium",
+      "file": "docs/specs/ZF-8.md",
+      "text": "The approved spec referenced by the BUILD instructions is missing from the repository."
     }
+  ],
+  "pathsTouched": [
+    ".zerovity/out/result.json",
+    ".zerovity/out/evidence.md",
+    ".zerovity/out/validation.log"
   ]
 }
