@@ -1,6 +1,6 @@
 {
-  "status": "blocked",
-  "summary": "The approved spec remains absent from the worktree and repository history, and the recorded answer says it cannot be provided. I preserved the prior evidence and have not changed application code or run tests/builds because implementation against the required source of truth is blocked.",
+  "status": "done",
+  "summary": "Added the welcome heading to the /tutorials landing page below the shared header, with responsive sizing and wrapping, and added a focused component test. The production build and focused test pass; the full suite has five failures in untouched tests, and the approved spec file remains absent.",
   "questions": [],
   "artifacts": [
     {
@@ -14,42 +14,79 @@
   ],
   "evidence": [
     {
-      "type": "repository_check",
-      "command": "git status --short --branch && if test -f docs/specs/ZF-8.md; then echo 'SPEC_PRESENT'; else echo 'SPEC_ABSENT'; fi && git log -1 --oneline && git log --all --oneline -- docs/specs/ZF-8.md",
+      "type": "test_run",
+      "command": "cd angular-17-client && npm test -- --watch=false --include=src/app/components/tutorials-list/tutorials-list.component.spec.ts",
       "exitCode": 0,
       "logPath": ".zerovity/out/validation.log",
-      "note": "Worktree has no application changes; approved spec remains absent."
+      "note": "2 focused tests passed, including the welcome-message rendering test."
+    },
+    {
+      "type": "build",
+      "command": "cd angular-17-client && npm run build",
+      "exitCode": 0,
+      "logPath": ".zerovity/out/validation.log",
+      "note": "Angular production bundle generated successfully."
+    },
+    {
+      "type": "test_run",
+      "command": "cd angular-17-client && npm test -- --watch=false",
+      "exitCode": 1,
+      "logPath": ".zerovity/out/validation.log",
+      "note": "4 of 9 passed; five failures are from untouched AppComponent, TutorialService, AddTutorialComponent, and TutorialDetailsComponent tests."
+    },
+    {
+      "type": "test_run",
+      "command": "cd angular-17-client && pnpm test --watch=false",
+      "exitCode": 127,
+      "logPath": ".zerovity/out/validation.log",
+      "note": "pnpm is unavailable; the equivalent npm test script was run."
     }
   ],
   "repos": [
     {
       "repo": "vik10/angular-17-spring-boot-demo",
       "changed": true,
-      "validation": "skipped",
+      "validation": "fail",
       "logPath": ".zerovity/out/validation.log",
-      "note": "Only BUILD status/evidence artifacts are present; implementation and checks remain blocked."
+      "note": "Production build and focused landing-page tests pass. Full test suite reports five failures in untouched tests."
     }
   ],
   "testCoverage": {
-    "run": [],
+    "run": [
+      "cd angular-17-client && npm test -- --watch=false --include=src/app/components/tutorials-list/tutorials-list.component.spec.ts",
+      "cd angular-17-client && npm test -- --watch=false"
+    ],
     "skipped": [
       {
-        "test": "ZF-8 acceptance criteria, tests, and build",
-        "reason": "The approved spec is absent and the context answer says it cannot be supplied."
+        "test": "pnpm test",
+        "reason": "pnpm is not installed; equivalent package script was run with npm."
       }
     ]
   },
-  "recommendation": "escalate",
+  "recommendation": "revise",
   "findings": [
     {
       "severity": "medium",
       "file": "docs/specs/ZF-8.md",
-      "text": "The approved spec is still missing, including from repository history. The context answer says it cannot be provided, leaving no approved source of truth for BUILD."
+      "text": "The approved spec referenced in the work-item instructions is absent. Implementation followed the explicit request and the recorded decision that /tutorials is the landing route."
+    },
+    {
+      "severity": "low",
+      "file": "angular-17-client/src/app/app.component.spec.ts",
+      "text": "The full test suite has five failures in files untouched by this change: two stale AppComponent expectations and three missing HttpClient provider errors in service/component tests."
     }
   ],
   "pathsTouched": [
+    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.html",
+    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.css",
+    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.spec.ts",
     ".zerovity/out/result.json",
     ".zerovity/out/evidence.md",
     ".zerovity/out/validation.log"
-  ]
+  ],
+  "triage": {
+    "complexity": "S",
+    "risk": "low",
+    "skipSpec": false
+  }
 }

@@ -1,8 +1,41 @@
-Blocked before repository validation because the approved source of truth, `docs/specs/ZF-8.md`, is absent and the context answer says it cannot be provided.
+Repository commands discovered:
+- `.zerovity/context/CONTEXT.md`: `pnpm test`
+- `angular-17-client/package.json`: `npm run build`, `npm test` (no lint or standalone type-check script)
 
-Spec existence check:
-Command: `git log --all --oneline -- docs/specs/ZF-8.md && git ls-tree -r HEAD --name-only`
+Validation records:
+
+Command: `cd angular-17-client && npm test -- --watch=false --include=src/app/components/tutorials-list/tutorials-list.component.spec.ts` (test-first, before UI implementation)
+Exit code: 1
+Duration: about 2 seconds; Karma test runtime 0.046 seconds
+Result: Expected red — `should display the welcome message on the tutorials landing page` failed because rendered text did not contain `Welcome to Zerovity Factory vikasssss`; component creation passed.
+
+Command: `cd angular-17-client && npm ci`
 Exit code: 0
-Result: No `docs/specs/ZF-8.md` file or matching history entry; the tracked file listing includes only `.zerovity/out/result.json` among the requested paths.
+Duration: 14 seconds
+Result: Installed 988 packages from the existing lockfile. npm reported 105 audit vulnerabilities in installed dependencies; no dependency files were changed.
 
-Repository check from `.zerovity/context/CONTEXT.md`: `pnpm test` — not run; implementation is blocked pending the approved spec.
+Command: `cd angular-17-client && npm test -- --watch=false --include=src/app/components/tutorials-list/tutorials-list.component.spec.ts` (after implementation)
+Exit code: 0
+Duration: about 2 seconds; final Karma test runtime 0.035 seconds
+Result: 2 tests passed, including `TutorialsListComponent should display the welcome message on the tutorials landing page`.
+
+Command: `cd angular-17-client && npm run build`
+Exit code: 0
+Duration: 2.424 seconds
+Result: Application bundle generation complete. Existing warnings: initial bundle exceeded its 500 kB budget by 96.85 kB; one Bootstrap selector was skipped due to unsupported `:lang` pseudo-class.
+
+Command: `cd angular-17-client && pnpm test --watch=false`
+Exit code: 127
+Duration: less than 1 second
+Result: `pnpm: command not found`. The equivalent `npm test` script was run below.
+
+Command: `cd angular-17-client && npm test -- --watch=false`
+Exit code: 1
+Duration: about 3 seconds; Karma test runtime 0.063 seconds
+Result: 4 of 9 passed, 5 failed. Failure summaries:
+- `AppComponent should render title`: expected rendered text to contain `Hello, angular-17-crud`.
+- `AppComponent should have as title 'angular-17-crud'`: actual title was `Angular 17 Crud example`.
+- `TutorialService should be created`: no provider for `HttpClient`.
+- `AddTutorialComponent should create`: no provider for `HttpClient`.
+- `TutorialDetailsComponent should create`: no provider for `HttpClient`.
+The failures are in files not changed by this work item; the focused landing-page tests pass.
