@@ -1,15 +1,16 @@
 {
   "status": "needs_input",
-  "summary": "The Angular root layout contains a shared navbar and outlet, and the default route redirects to the tutorials list. The welcome text is not present, and no login functionality was found in the searched app code; implementation scope depends on whether the message is landing-page-only or global.",
+  "summary": "The request is now confirmed to be landing-route-only. The repository has no separate landing component and `/` redirects to `/tutorials`, so the remaining route mapping is needed before implementation.",
   "questions": [
     {
-      "id": "welcome-message-scope",
-      "text": "Should the welcome message appear only on the landing route (currently `/` redirects to `/tutorials`), or on every page beneath the shared navbar?",
+      "id": "landing-route-mapping",
+      "text": "Which route should be treated as the landing route: `/` with the existing redirect removed, `/tutorials` as the current default destination, or another route?",
       "options": [
-        "Only the landing route",
-        "Every routed page"
+        "Use `/` and remove the redirect",
+        "Use `/tutorials` as the landing route",
+        "Use another route"
       ],
-      "why": "This determines whether the message belongs in the shared root layout or a landing-page-only view and which UI test should cover it.",
+      "why": "This determines whether routing must change and which component/template should own the welcome message.",
       "kind": "decision"
     }
   ],
@@ -26,6 +27,7 @@
     "skipSpec": false
   },
   "pathsTouched": [
+    "angular-17-client/src/app/app-routing.module.ts",
     "angular-17-client/src/app/app.component.html",
     "angular-17-client/src/app/app.component.css",
     "angular-17-client/src/app/app.component.spec.ts"
