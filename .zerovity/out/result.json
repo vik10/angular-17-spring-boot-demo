@@ -1,0 +1,58 @@
+{
+  "status": "done",
+  "summary": "Created the ZF-18 product and technical specification for an IST-based Good evening/Good morning greeting in the tutorial landing view.",
+  "questions": [],
+  "artifacts": [
+    {
+      "path": ".zerovity/out/spec.md",
+      "type": "spec"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "note",
+      "note": "Read CONTEXT.md and used the resolved answers: time-based greeting, 19:00 IST boundary, morning before 19:00, and placement inside the tutorial landing view."
+    },
+    {
+      "type": "note",
+      "note": "Inspected the real Angular app shell, routing, tutorial landing component, template, and existing unit spec. Graph tools were unavailable, so direct code inspection was used."
+    }
+  ],
+  "repos": [
+    {
+      "repo": "vik10/angular-17-spring-boot-demo",
+      "changed": true,
+      "validation": "pass",
+      "note": "Spec artifacts written; no production code or test execution is part of SPEC."
+    }
+  ],
+  "testCoverage": {
+    "run": [],
+    "skipped": [
+      {
+        "test": "pnpm test",
+        "reason": "SPEC phase does not change production code; validation applies to implementation changes."
+      }
+    ]
+  },
+  "recommendation": "accept",
+  "triage": {
+    "complexity": "S",
+    "risk": "low"
+  },
+  "pathsTouched": [
+    ".zerovity/out/spec.md",
+    ".zerovity/out/result.json"
+  ],
+  "tasks": [
+    {
+      "id": "ZF-18-1",
+      "title": "Add the IST greeting behavior and unit coverage",
+      "paths": [
+        "angular-17-client/src/app/components/tutorials-list/"
+      ],
+      "repo": "vik10/angular-17-spring-boot-demo",
+      "details": "Implement and test the time-of-day greeting in the tutorial landing component."
+    }
+  ]
+}
