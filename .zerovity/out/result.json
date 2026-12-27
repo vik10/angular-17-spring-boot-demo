@@ -1,71 +1,55 @@
 {
-  "status": "done",
-  "summary": "Triaged AD-8 with scope and placement resolved: add fixed `Good evening` text right-aligned after the Tutorials and Add links in the existing Angular navbar. No authentication or account-control work is in scope.",
-  "questions": [],
+  "status": "needs_input",
+  "summary": "BUILD could not start because the approved spec at docs/specs/ZF-17.md is missing. The repository and ticket context were searched, but no local spec or traceability table is available.",
+  "questions": [
+    {
+      "id": "zf17-approved-spec",
+      "text": "Please provide or restore the approved spec at docs/specs/ZF-17.md, including its acceptance criteria and traceability table.",
+      "kind": "context_request",
+      "why": "It is the source of truth for implementation and test-first acceptance criteria; without it, BUILD cannot choose or prove the required behavior."
+    }
+  ],
   "artifacts": [
     {
-      "path": ".zerovity/out/triage.md",
-      "type": "markdown"
+      "path": ".zerovity/out/evidence.md",
+      "type": "evidence"
+    },
+    {
+      "path": ".zerovity/out/validation.log",
+      "type": "validation_log"
     }
   ],
-  "evidence": [
-    {
-      "type": "file",
-      "note": "Existing navbar implementation: angular-17-client/src/app/app.component.html"
-    },
-    {
-      "type": "file",
-      "note": "Existing app-component test: angular-17-client/src/app/app.component.spec.ts"
-    },
-    {
-      "type": "file",
-      "note": "Existing public route configuration: angular-17-client/src/app/app-routing.module.ts"
-    },
-    {
-      "type": "command",
-      "command": "cd angular-17-client && npm test -- --watch=false --browsers=ChromeHeadless",
-      "exitCode": 1,
-      "note": "Baseline: 6 failed, 2 succeeded; stale app-title assertions and missing HttpClient providers."
-    },
-    {
-      "type": "link",
-      "note": "Jira AD-8: https://vikbishnoi29.atlassian.net/browse/AD-8",
-      "repo": "vik10/angular-17-spring-boot-demo"
-    }
-  ],
+  "evidence": [],
   "repos": [
     {
       "repo": "vik10/angular-17-spring-boot-demo",
       "changed": false,
-      "validation": "fail",
-      "note": "Baseline Angular unit tests fail on stale app assertions and missing HttpClient providers."
+      "validation": "skipped",
+      "note": "Not run because the approved spec is missing."
     }
   ],
   "testCoverage": {
-    "run": [
-      "cd angular-17-client && npm test -- --watch=false --browsers=ChromeHeadless"
-    ],
-    "skipped": []
+    "run": [],
+    "skipped": [
+      {
+        "test": "ZF-17 acceptance criteria",
+        "reason": "Approved spec and traceability table are unavailable."
+      }
+    ]
   },
-  "recommendation": "accept",
+  "recommendation": "escalate",
   "findings": [
     {
-      "severity": "low",
-      "file": "angular-17-client/src/app/app.component.spec.ts",
-      "line": 20,
-      "text": "The app-component title tests are stale and do not match the current component/template."
+      "severity": "high",
+      "text": "Approved spec docs/specs/ZF-17.md is missing, so implementation and acceptance evidence cannot be established safely."
     }
   ],
   "triage": {
     "complexity": "S",
     "risk": "low",
-    "skipSpec": true
+    "skipSpec": false
   },
-  "pathsTouched": [
-    "angular-17-client/src/app/app.component.html",
-    "angular-17-client/src/app/app.component.spec.ts"
-  ],
-  "guardrails": {
-    "ran": false
-  }
+  "pathsTouched": [],
+  "tasks": [],
+  "knowledgeRefs": []
 }
