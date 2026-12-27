@@ -12,11 +12,24 @@ export class TutorialsListComponent implements OnInit {
   currentTutorial: Tutorial = {};
   currentIndex = -1;
   title = '';
+  greeting = '';
 
   constructor(private tutorialService: TutorialService) {}
 
   ngOnInit(): void {
+    const istHour = this.getIstHour(new Date());
+    this.greeting = istHour >= 19 ? 'Good evening' : 'Good morning';
     this.retrieveTutorials();
+  }
+
+  private getIstHour(date: Date): number {
+    const parts = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(date);
+    const hour = parts.find((part) => part.type === 'hour')?.value;
+    return hour ? Number(hour) : 0;
   }
 
   retrieveTutorials(): void {
