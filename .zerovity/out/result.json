@@ -1,50 +1,55 @@
 {
   "status": "done",
-  "summary": "ZF-18 passes the targeted and full Angular suites and the implementation matches all approved acceptance criteria. Recommendation is accept.",
+  "summary": "Prepared ZF-18 PR handoff, changelog status, and evidence bundle from the approved spec and accept review.",
   "questions": [],
   "artifacts": [
     {
-      "path": ".zerovity/out/review.md",
-      "type": "review"
+      "path": ".zerovity/out/pr-description.md",
+      "type": "pr_description"
     },
     {
-      "path": ".zerovity/out/test-gaps.md",
-      "type": "test-gap"
+      "path": ".zerovity/out/evidence-bundle/INDEX.md",
+      "type": "evidence_bundle"
     }
   ],
   "evidence": [
     {
       "type": "test",
-      "command": "cd angular-17-client && npm test -- --watch=false --browsers=ChromeHeadless --include='src/app/components/tutorials-list/tutorials-list.component.spec.ts'",
+      "command": "npm test -- --watch=false --browsers=ChromeHeadless --include=src/app/components/tutorials-list/tutorials-list.component.spec.ts --include=src/app/app.component.spec.ts --include=src/app/services/tutorial.service.spec.ts",
       "exitCode": 0,
-      "note": "TutorialsListComponent targeted suite: 10/10 passed"
+      "logPath": ".zerovity/out/evidence-bundle/validation.log",
+      "note": "Focused verification suite: 14/14 tests passed."
     },
     {
       "type": "test",
-      "command": "cd angular-17-client && npm test -- --watch=false --browsers=ChromeHeadless",
+      "command": "npm test -- --watch=false --browsers=ChromeHeadless",
       "exitCode": 0,
-      "note": "Full Angular suite: 17/17 passed"
+      "logPath": ".zerovity/out/evidence-bundle/validation.log",
+      "note": "Full Angular suite: 17/17 tests passed."
     },
     {
       "type": "build",
-      "command": "cd angular-17-client && npm run build",
+      "command": "npm run build -- --configuration development",
       "exitCode": 0,
-      "note": "Angular build passed with existing bundle-budget and CSS selector warnings"
+      "logPath": ".zerovity/out/evidence-bundle/validation.log",
+      "note": "Development Angular build passed."
     }
   ],
   "repos": [
     {
       "repo": "vik10/angular-17-spring-boot-demo",
-      "changed": false,
+      "changed": true,
       "validation": "pass",
-      "logPath": ".zerovity/out/review.md",
-      "note": "ZF-18 implementation and tests pass verification"
+      "logPath": ".zerovity/out/evidence-bundle/validation.log",
+      "note": "Implementation and tests are present on the ZF-18 branch; focused tests, full suite, and development build passed."
     }
   ],
   "testCoverage": {
     "run": [
-      "TutorialsListComponent targeted Jasmine/Karma suite",
-      "Full Angular Jasmine/Karma suite"
+      "AC1-AC4: IST morning/evening boundary tests",
+      "AC5: browser timezone independence",
+      "AC6-AC7: fixed-clock morning/evening DOM rendering",
+      "AC8: exactly-one-greeting fixture coverage"
     ],
     "skipped": []
   },
@@ -55,12 +60,19 @@
     "risk": "low"
   },
   "pathsTouched": [
-    ".zerovity/out/review.md",
-    ".zerovity/out/test-gaps.md",
-    ".zerovity/out/result.json"
+    ".zerovity/out/pr-description.md",
+    ".zerovity/out/evidence-bundle/"
   ],
-  "guardrails": {
-    "ran": true,
-    "findings": []
-  }
+  "tasks": [
+    {
+      "id": "ZF-18-1",
+      "title": "Add the IST greeting behavior and unit coverage",
+      "paths": [
+        "angular-17-client/src/app/components/tutorials-list/",
+        ".zerovity/out/"
+      ],
+      "repo": "vik10/angular-17-spring-boot-demo",
+      "details": "Prepared the final handoff and evidence bundle; implementation and verification are already present on the branch."
+    }
+  ]
 }
