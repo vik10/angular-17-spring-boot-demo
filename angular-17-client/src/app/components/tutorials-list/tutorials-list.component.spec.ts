@@ -79,4 +79,33 @@ describe('TutorialsListComponent', () => {
 
     jasmine.clock().uninstall();
   });
+
+  it('AC5 uses IST when browser-local hour differs', () => {
+    jasmine.clock().install();
+    const date = new Date('2026-12-27T13:30:00.000Z');
+    jasmine.clock().mockDate(date);
+
+    const browserHour = Number(
+      new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Los_Angeles',
+        hour: '2-digit',
+        hourCycle: 'h23',
+      }).formatToParts(date).find((part) => part.type === 'hour')?.value
+    );
+    const istHour = Number(
+      new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        hourCycle: 'h23',
+      }).formatToParts(date).find((part) => part.type === 'hour')?.value
+    );
+
+    expect(browserHour).not.toBe(istHour);
+
+    fixture.detectChanges();
+
+    expect(component.greeting).toBe('Good evening');
+
+    jasmine.clock().uninstall();
+  });
 });
