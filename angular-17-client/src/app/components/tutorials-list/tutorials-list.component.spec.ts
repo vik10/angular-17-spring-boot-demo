@@ -57,4 +57,15 @@ describe('TutorialsListComponent', () => {
 
     jasmine.clock().uninstall();
   });
+
+  it('AC3 uses Good morning at 18:59 IST', () => {
+    jasmine.clock().install();
+    jasmine.clock().mockDate(new Date('2026-12-27T13:29:00.000Z'));
+
+    fixture.detectChanges();
+
+    expect(component.greeting).toBe('Good morning');
+
+    jasmine.clock().uninstall();
+  });
 });
