@@ -108,4 +108,19 @@ describe('TutorialsListComponent', () => {
 
     jasmine.clock().uninstall();
   });
+
+  it('AC6 renders only Good morning at 18:59 IST', () => {
+    jasmine.clock().install();
+    jasmine.clock().mockDate(new Date('2026-12-27T13:29:00.000Z'));
+
+    fixture.detectChanges();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    const heading = (fixture.nativeElement as HTMLElement).querySelector('h1');
+    expect(heading?.textContent?.trim()).toBe('Good morning');
+    expect(text).toContain('Good morning');
+    expect(text).not.toContain('Good evening');
+
+    jasmine.clock().uninstall();
+  });
 });
