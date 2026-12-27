@@ -1,0 +1,21 @@
+Discovered commands:
+- angular-17-client/package.json: npm run build -- --configuration development
+- angular-17-client/package.json: npm test -- --watch=false --browsers=ChromeHeadless
+
+[focused_verification_tests]
+command: npm test -- --watch=false --browsers=ChromeHeadless --include=src/app/components/tutorials-list/tutorials-list.component.spec.ts --include=src/app/app.component.spec.ts --include=src/app/services/tutorial.service.spec.ts
+exit_code: 0
+duration: passed
+result: 14 SUCCESS.
+
+[build]
+command: npm run build -- --configuration development
+exit_code: 0
+duration: passed
+result: Development build completed without errors.
+
+[full_test_suite]
+command: npm test -- --watch=false --browsers=ChromeHeadless
+exit_code: 0
+duration: passed
+result: 17 SUCCESS.

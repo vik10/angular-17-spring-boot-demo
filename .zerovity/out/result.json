@@ -1,0 +1,78 @@
+{
+  "status": "done",
+  "summary": "Prepared ZF-18 PR handoff, changelog status, and evidence bundle from the approved spec and accept review.",
+  "questions": [],
+  "artifacts": [
+    {
+      "path": ".zerovity/out/pr-description.md",
+      "type": "pr_description"
+    },
+    {
+      "path": ".zerovity/out/evidence-bundle/INDEX.md",
+      "type": "evidence_bundle"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "test",
+      "command": "npm test -- --watch=false --browsers=ChromeHeadless --include=src/app/components/tutorials-list/tutorials-list.component.spec.ts --include=src/app/app.component.spec.ts --include=src/app/services/tutorial.service.spec.ts",
+      "exitCode": 0,
+      "logPath": ".zerovity/out/evidence-bundle/validation.log",
+      "note": "Focused verification suite: 14/14 tests passed."
+    },
+    {
+      "type": "test",
+      "command": "npm test -- --watch=false --browsers=ChromeHeadless",
+      "exitCode": 0,
+      "logPath": ".zerovity/out/evidence-bundle/validation.log",
+      "note": "Full Angular suite: 17/17 tests passed."
+    },
+    {
+      "type": "build",
+      "command": "npm run build -- --configuration development",
+      "exitCode": 0,
+      "logPath": ".zerovity/out/evidence-bundle/validation.log",
+      "note": "Development Angular build passed."
+    }
+  ],
+  "repos": [
+    {
+      "repo": "vik10/angular-17-spring-boot-demo",
+      "changed": true,
+      "validation": "pass",
+      "logPath": ".zerovity/out/evidence-bundle/validation.log",
+      "note": "Implementation and tests are present on the ZF-18 branch; focused tests, full suite, and development build passed."
+    }
+  ],
+  "testCoverage": {
+    "run": [
+      "AC1-AC4: IST morning/evening boundary tests",
+      "AC5: browser timezone independence",
+      "AC6-AC7: fixed-clock morning/evening DOM rendering",
+      "AC8: exactly-one-greeting fixture coverage"
+    ],
+    "skipped": []
+  },
+  "recommendation": "accept",
+  "findings": [],
+  "triage": {
+    "complexity": "S",
+    "risk": "low"
+  },
+  "pathsTouched": [
+    ".zerovity/out/pr-description.md",
+    ".zerovity/out/evidence-bundle/"
+  ],
+  "tasks": [
+    {
+      "id": "ZF-18-1",
+      "title": "Add the IST greeting behavior and unit coverage",
+      "paths": [
+        "angular-17-client/src/app/components/tutorials-list/",
+        ".zerovity/out/"
+      ],
+      "repo": "vik10/angular-17-spring-boot-demo",
+      "details": "Prepared the final handoff and evidence bundle; implementation and verification are already present on the branch."
+    }
+  ]
+}
