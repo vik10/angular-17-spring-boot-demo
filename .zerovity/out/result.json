@@ -1,117 +1,81 @@
 {
   "status": "done",
-  "summary": "Added an IST-based greeting to the tutorial landing component and covered the 19:00 boundary, 23:59, 18:59, 00:00, timezone independence, DOM rendering, and exactly-one-greeting behavior.",
+  "summary": "Implementation satisfies the ZF-18 IST greeting behavior and targeted tests pass 9/9. Revise is recommended because AC8 reuses one fixture and the baseline full Angular suite has 5 unrelated failures.",
   "questions": [],
   "artifacts": [
     {
-      "path": ".zerovity/out/evidence.md",
-      "type": "evidence"
-    },
-    {
-      "path": ".zerovity/out/validation.log",
-      "type": "validation_log"
+      "path": ".zerovity/out/review.md",
+      "type": "review"
     }
   ],
   "evidence": [
     {
-      "type": "test_run",
-      "command": "npm run build -- --configuration development",
+      "type": "test",
+      "command": "cd angular-17-client && npm test -- --watch=false --browsers=ChromeHeadless --include='src/app/components/tutorials-list/tutorials-list.component.spec.ts'",
       "exitCode": 0,
-      "logPath": ".zerovity/out/validation.log",
-      "repo": "vik10/angular-17-spring-boot-demo"
+      "note": "ZF-18 targeted suite: 9/9 passed"
     },
     {
-      "type": "test_run",
-      "command": "npm test -- --watch=false --browsers=ChromeHeadless --include=src/app/components/tutorials-list/tutorials-list.component.spec.ts",
-      "exitCode": 0,
-      "logPath": ".zerovity/out/validation.log",
-      "note": "9 SUCCESS",
-      "repo": "vik10/angular-17-spring-boot-demo"
-    },
-    {
-      "type": "test_run",
-      "command": "npm test -- --watch=false --browsers=ChromeHeadless",
+      "type": "test",
+      "command": "cd angular-17-client && npm test -- --watch=false --browsers=ChromeHeadless",
       "exitCode": 1,
-      "logPath": ".zerovity/out/validation.log",
-      "note": "11 SUCCESS, 5 FAILED; failures concern existing HttpClient providers and stale app-title expectations.",
-      "repo": "vik10/angular-17-spring-boot-demo"
+      "note": "Full Angular suite: 11 passed, 5 failed"
+    },
+    {
+      "type": "build",
+      "command": "cd angular-17-client && npm run build",
+      "exitCode": 0,
+      "note": "Build passed with existing bundle-budget and CSS warnings"
     }
   ],
   "repos": [
     {
       "repo": "vik10/angular-17-spring-boot-demo",
-      "changed": true,
+      "changed": false,
       "validation": "fail",
-      "logPath": ".zerovity/out/validation.log",
-      "note": "Build and ZF-18 targeted suite pass; full suite has 5 unrelated existing failures."
+      "logPath": ".zerovity/out/review.md",
+      "note": "ZF-18 targeted tests pass; full suite is not green"
     }
   ],
-  "proposedRepos": [],
   "testCoverage": {
     "run": [
-      "AC1: 19:00 IST Good evening",
-      "AC2: 23:59 IST Good evening",
-      "AC3: 18:59 IST Good morning",
-      "AC4: 00:00 IST Good morning",
-      "AC5: IST independence from browser-local timezone",
-      "AC6: 18:59 IST morning DOM",
-      "AC7: 19:00 IST evening DOM",
-      "AC8: exactly one greeting"
+      "TutorialsListComponent targeted Jasmine/Karma suite"
     ],
     "skipped": []
   },
-  "recommendation": "accept",
+  "recommendation": "revise",
   "findings": [
     {
       "severity": "medium",
-      "file": "angular-17-client/src/app/components/add-tutorial/add-tutorial.component.spec.ts",
-      "text": "Full suite fails because the test module has no HttpClient provider."
+      "file": "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.spec.ts",
+      "line": 142,
+      "text": "AC8 reuses one fixture and changes mocked dates without rerunning component initialization, so the evening case may not initialize at 19:00; recreate the fixture or use separate parameterized tests."
     },
     {
       "severity": "medium",
-      "file": "angular-17-client/src/app/components/tutorial-details/tutorial-details.component.spec.ts",
-      "text": "Full suite fails because the test module has no HttpClient provider."
+      "file": "angular-17-client/src/app/app.component.spec.ts",
+      "line": 26,
+      "text": "The full suite has a stale title expectation; align the app title implementation and test or update the stale test."
+    },
+    {
+      "severity": "medium",
+      "file": "angular-17-client/src/app/app.component.spec.ts",
+      "line": 33,
+      "text": "The full suite expects a stale rendered Hello heading; align the template and test or update the baseline expectation."
     },
     {
       "severity": "medium",
       "file": "angular-17-client/src/app/services/tutorial.service.spec.ts",
-      "text": "Full suite fails because the test module has no HttpClient provider."
-    },
-    {
-      "severity": "low",
-      "file": "angular-17-client/src/app/app.component.spec.ts",
-      "text": "Full suite contains stale app title and render expectations unrelated to ZF-18."
+      "line": 7,
+      "text": "The full suite lacks an HttpClient provider for TutorialService; configure HttpClientTestingModule or an appropriate provider."
     }
   ],
   "triage": {
     "complexity": "S",
-    "risk": "low"
+    "risk": "medium"
   },
   "pathsTouched": [
-    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.ts",
-    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.html",
-    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.spec.ts"
-  ],
-  "tasks": [
-    {
-      "id": "ZF-18",
-      "title": "Angular FE Add a Good-evening message to the landing page",
-      "paths": [
-        "angular-17-client/src/app/components/tutorials-list/"
-      ],
-      "repo": "vik10/angular-17-spring-boot-demo",
-      "details": "Implemented and tested the IST-based tutorial landing greeting."
-    }
-  ],
-  "knowledgeRefs": [
-    {
-      "id": "01MAH2GKZ6C1NX73YTC25EYGS9",
-      "version": "1",
-      "usedFor": "Factory coding standards"
-    }
-  ],
-  "guardrails": {
-    "ran": true,
-    "findings": []
-  }
+    ".zerovity/out/review.md",
+    ".zerovity/out/result.json"
+  ]
 }
