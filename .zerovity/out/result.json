@@ -1,81 +1,78 @@
 {
   "status": "done",
-  "summary": "Implementation satisfies the ZF-18 IST greeting behavior and targeted tests pass 9/9. Revise is recommended because AC8 reuses one fixture and the baseline full Angular suite has 5 unrelated failures.",
+  "summary": "Fixed the ZF-18 verification findings: AC8 uses fresh fixtures for each fixed IST case, stale app expectations are aligned, and Angular test modules provide HttpClient, forms, and router dependencies.",
   "questions": [],
   "artifacts": [
-    {
-      "path": ".zerovity/out/review.md",
-      "type": "review"
-    }
+    {"path": ".zerovity/out/evidence.md", "type": "evidence"},
+    {"path": ".zerovity/out/validation.log", "type": "validation_log"}
   ],
   "evidence": [
     {
-      "type": "test",
-      "command": "cd angular-17-client && npm test -- --watch=false --browsers=ChromeHeadless --include='src/app/components/tutorials-list/tutorials-list.component.spec.ts'",
+      "type": "test_run",
+      "command": "npm test -- --watch=false --browsers=ChromeHeadless --include=src/app/components/tutorials-list/tutorials-list.component.spec.ts --include=src/app/app.component.spec.ts --include=src/app/services/tutorial.service.spec.ts",
       "exitCode": 0,
-      "note": "ZF-18 targeted suite: 9/9 passed"
+      "logPath": ".zerovity/out/validation.log",
+      "note": "14 SUCCESS",
+      "repo": "vik10/angular-17-spring-boot-demo"
     },
     {
-      "type": "test",
-      "command": "cd angular-17-client && npm test -- --watch=false --browsers=ChromeHeadless",
-      "exitCode": 1,
-      "note": "Full Angular suite: 11 passed, 5 failed"
+      "type": "test_run",
+      "command": "npm run build -- --configuration development",
+      "exitCode": 0,
+      "logPath": ".zerovity/out/validation.log",
+      "repo": "vik10/angular-17-spring-boot-demo"
     },
     {
-      "type": "build",
-      "command": "cd angular-17-client && npm run build",
+      "type": "test_run",
+      "command": "npm test -- --watch=false --browsers=ChromeHeadless",
       "exitCode": 0,
-      "note": "Build passed with existing bundle-budget and CSS warnings"
+      "logPath": ".zerovity/out/validation.log",
+      "note": "17 SUCCESS",
+      "repo": "vik10/angular-17-spring-boot-demo"
     }
   ],
   "repos": [
     {
       "repo": "vik10/angular-17-spring-boot-demo",
-      "changed": false,
-      "validation": "fail",
-      "logPath": ".zerovity/out/review.md",
-      "note": "ZF-18 targeted tests pass; full suite is not green"
+      "changed": true,
+      "validation": "pass",
+      "logPath": ".zerovity/out/validation.log",
+      "note": "Verification findings fixed; build and full Angular suite pass."
     }
   ],
   "testCoverage": {
     "run": [
-      "TutorialsListComponent targeted Jasmine/Karma suite"
+      "AC8 fresh fixture initialization",
+      "AppComponent title and shell expectations",
+      "TutorialService HttpClient testing provider",
+      "AddTutorialComponent test module",
+      "TutorialDetailsComponent test module",
+      "Full Angular suite"
     ],
     "skipped": []
   },
-  "recommendation": "revise",
-  "findings": [
+  "recommendation": "accept",
+  "findings": [],
+  "triage": {"complexity": "S", "risk": "low"},
+  "pathsTouched": [
+    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.spec.ts",
+    "angular-17-client/src/app/app.component.spec.ts",
+    "angular-17-client/src/app/services/tutorial.service.spec.ts",
+    "angular-17-client/src/app/components/add-tutorial/add-tutorial.component.spec.ts",
+    "angular-17-client/src/app/components/tutorial-details/tutorial-details.component.spec.ts"
+  ],
+  "tasks": [
     {
-      "severity": "medium",
-      "file": "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.spec.ts",
-      "line": 142,
-      "text": "AC8 reuses one fixture and changes mocked dates without rerunning component initialization, so the evening case may not initialize at 19:00; recreate the fixture or use separate parameterized tests."
-    },
-    {
-      "severity": "medium",
-      "file": "angular-17-client/src/app/app.component.spec.ts",
-      "line": 26,
-      "text": "The full suite has a stale title expectation; align the app title implementation and test or update the stale test."
-    },
-    {
-      "severity": "medium",
-      "file": "angular-17-client/src/app/app.component.spec.ts",
-      "line": 33,
-      "text": "The full suite expects a stale rendered Hello heading; align the template and test or update the baseline expectation."
-    },
-    {
-      "severity": "medium",
-      "file": "angular-17-client/src/app/services/tutorial.service.spec.ts",
-      "line": 7,
-      "text": "The full suite lacks an HttpClient provider for TutorialService; configure HttpClientTestingModule or an appropriate provider."
+      "id": "ZF-18",
+      "title": "Fix ZF-18 verification findings",
+      "paths": [
+        "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.spec.ts",
+        "angular-17-client/src/app/app.component.spec.ts",
+        "angular-17-client/src/app/services/tutorial.service.spec.ts"
+      ],
+      "repo": "vik10/angular-17-spring-boot-demo",
+      "details": "Recreated fixtures for AC8 fixed-clock cases, corrected stale app expectations, and configured Angular test providers."
     }
   ],
-  "triage": {
-    "complexity": "S",
-    "risk": "medium"
-  },
-  "pathsTouched": [
-    ".zerovity/out/review.md",
-    ".zerovity/out/result.json"
-  ]
+  "guardrails": {"ran": true, "findings": []}
 }
