@@ -1,78 +1,66 @@
 {
   "status": "done",
-  "summary": "Fixed the ZF-18 verification findings: AC8 uses fresh fixtures for each fixed IST case, stale app expectations are aligned, and Angular test modules provide HttpClient, forms, and router dependencies.",
+  "summary": "ZF-18 passes the targeted and full Angular suites and the implementation matches all approved acceptance criteria. Recommendation is accept.",
   "questions": [],
   "artifacts": [
-    {"path": ".zerovity/out/evidence.md", "type": "evidence"},
-    {"path": ".zerovity/out/validation.log", "type": "validation_log"}
+    {
+      "path": ".zerovity/out/review.md",
+      "type": "review"
+    },
+    {
+      "path": ".zerovity/out/test-gaps.md",
+      "type": "test-gap"
+    }
   ],
   "evidence": [
     {
-      "type": "test_run",
-      "command": "npm test -- --watch=false --browsers=ChromeHeadless --include=src/app/components/tutorials-list/tutorials-list.component.spec.ts --include=src/app/app.component.spec.ts --include=src/app/services/tutorial.service.spec.ts",
+      "type": "test",
+      "command": "cd angular-17-client && npm test -- --watch=false --browsers=ChromeHeadless --include='src/app/components/tutorials-list/tutorials-list.component.spec.ts'",
       "exitCode": 0,
-      "logPath": ".zerovity/out/validation.log",
-      "note": "14 SUCCESS",
-      "repo": "vik10/angular-17-spring-boot-demo"
+      "note": "TutorialsListComponent targeted suite: 10/10 passed"
     },
     {
-      "type": "test_run",
-      "command": "npm run build -- --configuration development",
+      "type": "test",
+      "command": "cd angular-17-client && npm test -- --watch=false --browsers=ChromeHeadless",
       "exitCode": 0,
-      "logPath": ".zerovity/out/validation.log",
-      "repo": "vik10/angular-17-spring-boot-demo"
+      "note": "Full Angular suite: 17/17 passed"
     },
     {
-      "type": "test_run",
-      "command": "npm test -- --watch=false --browsers=ChromeHeadless",
+      "type": "build",
+      "command": "cd angular-17-client && npm run build",
       "exitCode": 0,
-      "logPath": ".zerovity/out/validation.log",
-      "note": "17 SUCCESS",
-      "repo": "vik10/angular-17-spring-boot-demo"
+      "note": "Angular build passed with existing bundle-budget and CSS selector warnings"
     }
   ],
   "repos": [
     {
       "repo": "vik10/angular-17-spring-boot-demo",
-      "changed": true,
+      "changed": false,
       "validation": "pass",
-      "logPath": ".zerovity/out/validation.log",
-      "note": "Verification findings fixed; build and full Angular suite pass."
+      "logPath": ".zerovity/out/review.md",
+      "note": "ZF-18 implementation and tests pass verification"
     }
   ],
   "testCoverage": {
     "run": [
-      "AC8 fresh fixture initialization",
-      "AppComponent title and shell expectations",
-      "TutorialService HttpClient testing provider",
-      "AddTutorialComponent test module",
-      "TutorialDetailsComponent test module",
-      "Full Angular suite"
+      "TutorialsListComponent targeted Jasmine/Karma suite",
+      "Full Angular Jasmine/Karma suite"
     ],
     "skipped": []
   },
   "recommendation": "accept",
   "findings": [],
-  "triage": {"complexity": "S", "risk": "low"},
+  "triage": {
+    "complexity": "S",
+    "risk": "low"
+  },
   "pathsTouched": [
-    "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.spec.ts",
-    "angular-17-client/src/app/app.component.spec.ts",
-    "angular-17-client/src/app/services/tutorial.service.spec.ts",
-    "angular-17-client/src/app/components/add-tutorial/add-tutorial.component.spec.ts",
-    "angular-17-client/src/app/components/tutorial-details/tutorial-details.component.spec.ts"
+    ".zerovity/out/review.md",
+    ".zerovity/out/test-gaps.md",
+    ".zerovity/out/result.json"
   ],
-  "tasks": [
-    {
-      "id": "ZF-18",
-      "title": "Fix ZF-18 verification findings",
-      "paths": [
-        "angular-17-client/src/app/components/tutorials-list/tutorials-list.component.spec.ts",
-        "angular-17-client/src/app/app.component.spec.ts",
-        "angular-17-client/src/app/services/tutorial.service.spec.ts"
-      ],
-      "repo": "vik10/angular-17-spring-boot-demo",
-      "details": "Recreated fixtures for AC8 fixed-clock cases, corrected stale app expectations, and configured Angular test providers."
-    }
-  ],
-  "guardrails": {"ran": true, "findings": []}
+  "guardrails": {
+    "ran": true,
+    "findings": []
+  }
 }
