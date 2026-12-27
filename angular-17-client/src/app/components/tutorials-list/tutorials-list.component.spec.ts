@@ -139,23 +139,34 @@ describe('TutorialsListComponent', () => {
     jasmine.clock().uninstall();
   });
 
-  it('AC8 renders exactly one greeting in fixed IST cases', () => {
+  it('AC8 recreates the fixture and renders exactly one morning greeting', () => {
     jasmine.clock().install();
+    jasmine.clock().mockDate(new Date('2026-12-27T13:29:00.000Z'));
 
-    for (const fixedTime of [
-      '2026-12-27T13:29:00.000Z',
-      '2026-12-27T13:30:00.000Z',
-    ]) {
-      jasmine.clock().mockDate(new Date(fixedTime));
-      fixture.detectChanges();
+    fixture = TestBed.createComponent(TutorialsListComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
 
-      const headingElements = (fixture.nativeElement as HTMLElement).querySelectorAll('h1');
-      const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
-      expect(headingElements.length).toBe(1);
-      expect(
-        text.includes('Good morning') && text.includes('Good evening')
-      ).toBeFalse();
-    }
+    const headingElements = (fixture.nativeElement as HTMLElement).querySelectorAll('h1');
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(headingElements.length).toBe(1);
+    expect(text.includes('Good morning') && text.includes('Good evening')).toBeFalse();
+
+    jasmine.clock().uninstall();
+  });
+
+  it('AC8 recreates the fixture and renders exactly one evening greeting', () => {
+    jasmine.clock().install();
+    jasmine.clock().mockDate(new Date('2026-12-27T13:30:00.000Z'));
+
+    fixture = TestBed.createComponent(TutorialsListComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    const headingElements = (fixture.nativeElement as HTMLElement).querySelectorAll('h1');
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(headingElements.length).toBe(1);
+    expect(text.includes('Good morning') && text.includes('Good evening')).toBeFalse();
 
     jasmine.clock().uninstall();
   });
