@@ -138,4 +138,25 @@ describe('TutorialsListComponent', () => {
 
     jasmine.clock().uninstall();
   });
+
+  it('AC8 renders exactly one greeting in fixed IST cases', () => {
+    jasmine.clock().install();
+
+    for (const fixedTime of [
+      '2026-12-27T13:29:00.000Z',
+      '2026-12-27T13:30:00.000Z',
+    ]) {
+      jasmine.clock().mockDate(new Date(fixedTime));
+      fixture.detectChanges();
+
+      const headingElements = (fixture.nativeElement as HTMLElement).querySelectorAll('h1');
+      const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+      expect(headingElements.length).toBe(1);
+      expect(
+        text.includes('Good morning') && text.includes('Good evening')
+      ).toBeFalse();
+    }
+
+    jasmine.clock().uninstall();
+  });
 });
