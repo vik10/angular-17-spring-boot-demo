@@ -123,4 +123,19 @@ describe('TutorialsListComponent', () => {
 
     jasmine.clock().uninstall();
   });
+
+  it('AC7 renders only Good evening at 19:00 IST', () => {
+    jasmine.clock().install();
+    jasmine.clock().mockDate(new Date('2026-12-27T13:30:00.000Z'));
+
+    fixture.detectChanges();
+
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    const heading = (fixture.nativeElement as HTMLElement).querySelector('h1');
+    expect(heading?.textContent?.trim()).toBe('Good evening');
+    expect(text).toContain('Good evening');
+    expect(text).not.toContain('Good morning');
+
+    jasmine.clock().uninstall();
+  });
 });
